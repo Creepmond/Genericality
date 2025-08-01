@@ -14,33 +14,32 @@ header {
   right: 0;
 }
 
-/*/ END - Header */
-
-
-
-
-
-/*/ Content */
-
 .main-values {
   background-color: rgba(0, 0, 156, 0.);
 
   position: relative;
 }
 
+/*/ END - Header */
 
-.point-counter {
+
+
+
+
+/*/ Content (Points) */
+
+.points .counter {
   font-size: 20px;
 
   display: block;
 }
 
-#point-counter-value {
+.points #counter-value {
   font-size: 30px;
 }
 
-
-.timer-counter {
+/* these are all based on .main-values (mostly a reference to me, my memory is bad)*/
+.points .per-sec {
   color: rgba(255, 255, 255, 0.75);
   white-space: nowrap;
 
@@ -54,10 +53,23 @@ header {
   bottom: -22px;
 }
 
-.time-value {
+/* sorry for the weird format, ill try to make this better soon, but i dont think design will be my forte anyways*/
+.points .per-sec .increment {
   font-size: 18px;
 
+  color: rgba(255, 255, 255);
+
+  margin: 0 0 0 3px;
+}
+.points .per-sec .mult {
   color: rgba(255, 255, 255, 0.85);
+
+  font-size: 11px;
+
+  margin: 0 3px 0 0;
+
+  position: relative;
+  top: -6px;
 }
 
-/*/END - Content*/
+/*/ END - Content (Points) */

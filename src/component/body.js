@@ -1,5 +1,6 @@
+import { createSection, format } from '../format.js';
 import { ordinal, dimension, dimDisplay, declareDimDisplay } from '../vars.js';
-import { buyGen } from '../main.js'
+import { buyGen } from '../main.js';
 
 export let numberOfDims = 4;
 const showTimeSinceLastPurchase = false;
@@ -8,29 +9,39 @@ const showTimeSinceLastPurchase = false;
 
 /// Passive Body
 
-//* formats an HTML creation page
-function createSection(containerClass, content) {
-  const container = document.querySelector(`.${containerClass}`);
-  const contentToAdd = content;
-
-  return container.innerHTML += contentToAdd;
-}
-
 // *creates the header
 createSection('header-container',
   //--------------------------------
   `<div class="main-values">
-    <span class="point-counter">
 
-      You have
-      <span id="point-counter-value">
-        1.0
+    <div class="points">
+
+      <span class="counter">
+
+        You have
+        <span id="counter-value">
+          1.0
+        </span>
+        Points.
+
       </span>
-      Points.
+    
 
-    </span>
+
+      <span class="per-sec">
+
+        Increases by
+        <span class="increment">
+          0
+        </span>
+        <span class="mult"></span>
+        per second
+      </span>
+
+    </div>
+
   </div>`
-)
+);
 
 //* creates the timeSinceLastPurchase display (this is toggleable from line 4)
 if (showTimeSinceLastPurchase === true) {
@@ -44,8 +55,8 @@ if (showTimeSinceLastPurchase === true) {
       </span>
       .
     </span>`
-  )
-}
+  );
+};
 
 //* creates the generators for the article
 for (let i = 1; i <= numberOfDims; i++) {
@@ -65,10 +76,6 @@ for (let i = 1; i <= numberOfDims; i++) {
       <span class="gen-res">
         0
       </span>
-
-      <span class="gen-mult per-sec">
-        (0.000 OoM/s)
-      </span>
     </span>
 
     <div class="button-container">
@@ -83,16 +90,15 @@ for (let i = 1; i <= numberOfDims; i++) {
     </div>
 
   </div>`
-  )
-}
+  );
+};
 
-//* formats everything to a standard notation
-export function formatLocale(value, minFrac = 0, maxFrac = 0) {
-  return value.toLocaleString("en-US", {
-    minimumFractionDigits: minFrac,
-    maximumFractionDigits: maxFrac
-  })
-}
+//* creates the dim rate (except for the highest dim)
+for (let i = 1; i < numberOfDims; i++) {
+  createSection(`${ordinal.english[i]}-gen .gen-quantity`,
+    `<span class="gen-mult per-sec"></span>`
+  );
+};
 
 /// END - Passive Body
 
@@ -103,16 +109,16 @@ export function formatLocale(value, minFrac = 0, maxFrac = 0) {
 /// Visuals
 
 //* sets up dim displays
-declareDimDisplay(numberOfDims)
+declareDimDisplay(numberOfDims);
 
 //* updates generator costs
 for (let i = 1; i <= numberOfDims; i++) {
-  dimDisplay.cost[i].innerText = formatLocale(dimension.cost[i]);
-}
+  dimDisplay.cost[i].innerText = format.Locale(dimension.cost[i]);
+};
 
 //for now i dont see a need to make this more complex
 //* adds dim 1 class "is-buyable" because you naturally can given you have 1 point and it costs 1
-dimDisplay.cost[1].classList.add('is-buyable')
+dimDisplay.cost[1].classList.add('is-buyable');
 
 /// END - Visuals
 
@@ -125,6 +131,6 @@ dimDisplay.cost[1].classList.add('is-buyable')
 //* makes the buy dims actually interactive
 for (let i = 1; i <= numberOfDims; i++) {
   dimDisplay.cost[i].addEventListener('click', () => buyGen([i]));
-}
+};
 
 /// END - Interactive Body
