@@ -1,16 +1,25 @@
+import { numberOfDims, showTimeSinceLastPurchase} from './config.js';
 import { createSection, format } from '../format.js';
-import { ordinal, dimension, dimDisplay, declareDimDisplay } from '../vars.js';
-import { buyGen } from '../main.js';
-
-export let numberOfDims = 4;
-const showTimeSinceLastPurchase = false;
+import { ordinal, dimension, populateDimensions } from '../vars.js';
+import { dimDisplay, populateDimDisplay, find, assignTime } from './element.js';
+import { buyGen } from '../game.js';
 
 
 
-/// Passive Body
+/// Completing Variables
+
+populateDimensions(numberOfDims);
+
+/// END - Completing Variables
+
+
+
+
+
+/// HTML
 
 // *creates the header
-createSection('header-container',
+createSection('.header-container',
   //--------------------------------
   `<div class="main-values">
 
@@ -19,9 +28,7 @@ createSection('header-container',
       <span class="counter">
 
         You have
-        <span id="counter-value">
-          1.0
-        </span>
+        <span class="value"></span>
         Points.
 
       </span>
@@ -43,9 +50,11 @@ createSection('header-container',
   </div>`
 );
 
+createSection('.points .counter .value', format.Locale(dimension.res[0], 1), true)
+
 //* creates the timeSinceLastPurchase display (this is toggleable from line 4)
 if (showTimeSinceLastPurchase === true) {
-  createSection('main-values', 
+  createSection('.main-values', 
   //----------------------------
   `<span class="timer-counter">
 
@@ -60,22 +69,22 @@ if (showTimeSinceLastPurchase === true) {
 
 //* creates the generators for the article
 for (let i = 1; i <= numberOfDims; i++) {
-  createSection('generator-container',
+  createSection('.generator-container',
   //--------------------------------------------
   `<div class="gen ${ordinal.english[i]}-gen">
 
-    <span class="gen-name">
-      ${ordinal.arabic[i]} Generator
+    <span class="name">
 
-      <span class="gen-mult">
-        (×1.00)
+      <span class="no"> ${ordinal.arabic[i]} </span>\
+      <span class="term">
+        Generator
+
+        <span class="mult"></span>
       </span>
     </span>
 
-    <span class="gen-quantity">
-      <span class="gen-res">
-        0
-      </span>
+    <span class="quantity">
+      <span class="res"></span>
     </span>
 
     <div class="button-container">
@@ -84,23 +93,36 @@ for (let i = 1; i <= numberOfDims; i++) {
         <span class="tooltip-body">0</span>
         <span class="tooltip-tail"></span>
       </div>
-      <button class="gen-buy">
-        0
-      </button>
+      <button class="gen-buy"></button>
     </div>
 
   </div>`
   );
+
+  createSection(`.${ordinal.english[i]}-gen .mult`, `(×${format.Locale(dimension.mult[i], 2)})`, true);
+  createSection(`.${ordinal.english[i]}-gen .res`, format.Locale(dimension.res[i]), true);
+  createSection(`.${ordinal.english[i]}-gen .tooltip-body`, format.Locale(dimension.bought[i]), true)
 };
 
-//* creates the dim rate (except for the highest dim)
+//* creates the dim rate element (except for the highest dim)
 for (let i = 1; i < numberOfDims; i++) {
-  createSection(`${ordinal.english[i]}-gen .gen-quantity`,
-    `<span class="gen-mult per-sec"></span>`
+  createSection(`.${ordinal.english[i]}-gen .quantity`,
+    `<span class="mult per-sec"></span>`
   );
 };
 
-/// END - Passive Body
+/// END - HTML
+
+
+
+
+
+/// Completing Visual Constants
+
+populateDimDisplay(numberOfDims);
+assignTime()
+
+/// END - Completing Visual Constants
 
 
 
@@ -108,17 +130,12 @@ for (let i = 1; i < numberOfDims; i++) {
 
 /// Visuals
 
-//* sets up dim displays
-declareDimDisplay(numberOfDims);
-
 //* updates generator costs
 for (let i = 1; i <= numberOfDims; i++) {
   dimDisplay.cost[i].innerText = format.Locale(dimension.cost[i]);
 };
 
-//for now i dont see a need to make this more complex
-//* adds dim 1 class "is-buyable" because you naturally can given you have 1 point and it costs 1
-dimDisplay.cost[1].classList.add('is-buyable');
+find.Buyables();
 
 /// END - Visuals
 
@@ -126,11 +143,12 @@ dimDisplay.cost[1].classList.add('is-buyable');
 
 
 
-/// Interactive Body
+/// Interactivity
+//* generally adds the "addEvent Listener" for most things
 
-//* makes the buy dims actually interactive
+//* [buy dims] does 'buyGen' on 'click
 for (let i = 1; i <= numberOfDims; i++) {
   dimDisplay.cost[i].addEventListener('click', () => buyGen([i]));
 };
 
-/// END - Interactive Body
+/// END - Interactivity

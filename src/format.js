@@ -1,11 +1,19 @@
 /// HTML
 
-//* formats an HTML creation page
-export function createSection(containerClass, content) {
-  const container = document.querySelector(`.${containerClass}`);
-  const contentToAdd = content;
+//* formats an HTML creation page (if assign = true, it just turns it to another text instead)
+export function createSection(containerClass, content, assign = false) {
+  if (assign == false) {
+    const container = document.querySelector(`${containerClass}`);
+    const contentToAdd = content;
 
-  return container.innerHTML += contentToAdd;
+    return container.innerHTML += contentToAdd;
+  }
+  else {
+    const container = document.querySelector(`${containerClass}`);
+    const contentToChange = content;
+
+    return container.innerText = contentToChange;
+  }
 };
 
 /// END - HTML
@@ -19,7 +27,17 @@ export function createSection(containerClass, content) {
 //* formats a function that pushes 'already query-selected' element to an array
 export function queryElements(array, className) {
   return array.push(document.querySelector(`${className}`));
-}
+};
+
+//* sorts an array to ascending order, along with its position (if inputted)
+export function ascendSort(array, position = '') {
+  if (position == '') {
+    return array.sort((a, b) => a - b);
+  } else {
+   const toCompare = `a.${position} - b.${position}`
+    return array.sort((a, b) => toCompare);   
+  }
+};
 
 /// END - Array
 
@@ -46,6 +64,12 @@ export const format = {
       });
     };
   }
+};
+
+//* uses JSON.parse(JSON.stringify(content)) to remove the parameter from being a reference
+//usually will be used to see console.log() using functions
+export function removeReference(content) {
+  return JSON.parse(JSON.stringify(content))
 };
 
 /// END - String

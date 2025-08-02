@@ -34,7 +34,7 @@ header {
   display: block;
 }
 
-.points #counter-value {
+.points .counter .value {
   font-size: 30px;
 }
 
@@ -73,3 +73,31 @@ header {
 }
 
 /*/ END - Content (Points) */
+
+
+
+
+
+/*/ Content (Timer) */
+
+.timer-counter {
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.67);
+
+  font-size: 10px;
+
+  display: flex;
+  justify-self: center;
+  align-items: baseline;
+
+  position: absolute;
+  bottom: -38px;
+}
+
+.time-value {
+  font-size: 13px;
+
+  margin: 0 1px 0 3px;
+}
+
+/*/ END - Content (Timer) */
