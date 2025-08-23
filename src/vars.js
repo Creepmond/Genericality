@@ -1,7 +1,3 @@
-import { numberOfDims } from "./component/config.js";
-
-
-
 /// Interactive Variables
 
 //* produced, resources, bought, multiplier, cost, scaling (initial, post), rate
@@ -89,29 +85,13 @@ export let decayBonus = 1;
 
 //* used for creating html, querying classes, or defining other types of constants
 export const ordinal = {
-  english: [
-    'nought',
-    'first',
-    'second',
-    'third',
-    'fourth',
-    'fifth',
-    'sixth',
-    'seventh',
-    'eight',
-  ],
-  arabic: [
-    '0th',
-    '1st',
-    '2nd',
-    '3rd',
-    '4th',
-    '5th',
-    '6th',
-    '7th',
-    '8th',
-  ]  
+  english: ['nought', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eight'],
+  arabic: [ '0th', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th']  
 };
+
+export const notation = {
+  Standard: ['', 'K', 'M', 'B', 'T', 'Qd', 'Qt', 'Sx', 'Sp', 'Oc', 'No']
+}
 
 //used for balancing only. otherwise, dont load
 export let time = {

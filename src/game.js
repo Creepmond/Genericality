@@ -1,5 +1,5 @@
 import { numberOfDims, showTimeSinceLastPurchase, tickrate } from './component/config.js';
-import { format, ascendSort, removeReference } from './format.js';
+import { format, removeReference } from './format.js';
 import { dimension, decayBonus, time } from './vars.js'
 import { dimDisplay, miscDisplay, find } from './component/element.js';
 
@@ -8,10 +8,11 @@ import { dimDisplay, miscDisplay, find } from './component/element.js';
 /// Conditionals
 
 function timeEnabled() {
-  if (showTimeSinceLastPurchase == true) {
+  if (showTimeSinceLastPurchase === true) {
     return true
   }
 }
+
 
 function hasProduction(dim) {
   if (dimension.rate[dim] > 0) {
@@ -75,14 +76,14 @@ function updateDimensions() {
 
     //* edits dim displays
     if (i !== 0 && hasProduction(i-1)) {
-      dimDisplay.res[i].innerText = format.Locale(dimension.res[i]);
+      dimDisplay.res[i].innerText = format.Full(dimension.res[i]);
     } else if (hasProduction(i)) {
-      dimDisplay.res[i].innerText = format.Locale(dimension.res[i], 1);
+      dimDisplay.res[i].innerText = format.Full(dimension.res[i], 1);
     };
 
     //again, only if rate != 0
     if (hasProduction(i)) {
-      dimDisplay.rate[i].innerText = `(${format.Locale(dimension.rate[i], 3)} OoM)`;
+      dimDisplay.rate[i].innerText = `(${format.Full(dimension.rate[i], 3)} OoM)`;
     } else {
       dimDisplay.rate[i].innerText = '';
     }
@@ -90,14 +91,14 @@ function updateDimensions() {
   find.Buyables();
 
   //* edits dim display of 'point per sec (increment)'
-  dimDisplay.rateIncr.innerText = format.Locale(dimension.rateIncr);
+  dimDisplay.rateIncr.innerText = format.Full(dimension.rateIncr);
 
   
   
   //* time stuff
   if (timeEnabled) {
     time.SinceLastPurchase += ( 1 / tickrate );
-    miscDisplay.time.innerText = `${format.Locale(time.SinceLastPurchase, 2)}s`
+    miscDisplay.time.innerText = `${format.Full(time.SinceLastPurchase, 2)}s`
   }
 };
 
@@ -128,11 +129,11 @@ export function buyGen(dim) {
     dimension.mult[dim] = 2 ** (dimension.bought[dim] - 1);
 
     //* edits dim display of dim 'cost', 'bought', then 'mult'
-    dimDisplay.res[0].innerText = format.Locale(dimension.res[0]);
-    dimDisplay.res[dim].innerText = format.Locale(dimension.res[dim]);
-    dimDisplay.cost[dim].innerText = format.Locale(dimension.cost[dim]);
-    dimDisplay.bought[dim].innerText = format.Locale(dimension.bought[dim]);
-    dimDisplay.mult[dim].innerText = `(×${format.Locale(dimension.mult[dim], 2)})`
+    dimDisplay.res[0].innerText = format.Full(dimension.res[0]);
+    dimDisplay.res[dim].innerText = format.Full(dimension.res[dim]);
+    dimDisplay.cost[dim].innerText = format.Full(dimension.cost[dim]);
+    dimDisplay.bought[dim].innerText = format.Full(dimension.bought[dim]);
+    dimDisplay.mult[dim].innerText = `(×${format.Full(dimension.mult[dim], 2)})`
 
     find.Buyables(dim)
 

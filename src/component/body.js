@@ -4,8 +4,6 @@ import { ordinal, dimension, populateDimensions } from '../vars.js';
 import { dimDisplay, populateDimDisplay, find, assignTime } from './element.js';
 import { buyGen } from '../game.js';
 
-
-
 /// Completing Variables
 
 populateDimensions(numberOfDims);
@@ -50,7 +48,7 @@ createSection('.header-container',
   </div>`
 );
 
-createSection('.points .counter .value', format.Locale(dimension.res[0], 1), true)
+createSection('.points .counter .value', format.Full(dimension.res[0], 1), true)
 
 //* creates the timeSinceLastPurchase display (this is toggleable from line 4)
 if (showTimeSinceLastPurchase === true) {
@@ -99,9 +97,9 @@ for (let i = 1; i <= numberOfDims; i++) {
   </div>`
   );
 
-  createSection(`.${ordinal.english[i]}-gen .mult`, `(×${format.Locale(dimension.mult[i], 2)})`, true);
-  createSection(`.${ordinal.english[i]}-gen .res`, format.Locale(dimension.res[i]), true);
-  createSection(`.${ordinal.english[i]}-gen .tooltip-body`, format.Locale(dimension.bought[i]), true)
+  createSection(`.${ordinal.english[i]}-gen .mult`, `(×${format.Full(dimension.mult[i], 2)})`, true);
+  createSection(`.${ordinal.english[i]}-gen .res`, format.Full(dimension.res[i]), true);
+  createSection(`.${ordinal.english[i]}-gen .tooltip-body`, format.Full(dimension.bought[i]), true)
 };
 
 //* creates the dim rate element (except for the highest dim)
@@ -132,7 +130,7 @@ assignTime()
 
 //* updates generator costs
 for (let i = 1; i <= numberOfDims; i++) {
-  dimDisplay.cost[i].innerText = format.Locale(dimension.cost[i]);
+  dimDisplay.cost[i].innerText = format.Full(dimension.cost[i]);
 };
 
 find.Buyables();
@@ -152,3 +150,5 @@ for (let i = 1; i <= numberOfDims; i++) {
 };
 
 /// END - Interactivity
+
+console.log(format.Standard(9990, 1));
